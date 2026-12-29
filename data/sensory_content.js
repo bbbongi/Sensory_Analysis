@@ -146,7 +146,7 @@ var atlas = {
     },
 
     S04: {
-        place: 'Town centre',
+        place: 'Town Centre',
         visual: {
             notes: [
                 ['Architectural styles', [

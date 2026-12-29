@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="initial-scale=1,width=device-width">
+        <meta name="mobile-web-app-capable" content="yes">
+        <meta name="apple-mobile-web-app-capable" content="yes">
+        <link rel="stylesheet" href="css/leaflet.css">
+        <link rel="stylesheet" href="css/L.Control.Layers.Tree.css">
+        <link rel="stylesheet" href="css/qgis2web.css">
+        <link rel="stylesheet" href="css/fontawesome-all.min.css">
+        <link rel="stylesheet" href="css/leaflet.photon.css">
+        <link rel="stylesheet" href="./custom_code/custom.css">
+        <style>
+        html, body {
+
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+}
+
+#map {
+    flex: 1;
+    height: 100vh;
+    min-width: 0;
+}
+
+#main-container {
+    display: flex;
+    width: 100%;
+    height: 100vh;
+}
+
+#sidebar {
+    width: 350px;
+    min-width: 350px;
+    height: 100vh;
+    overflow-y: auto;
+    box-sizing: border-box;
+    padding: 35px 25px;
+    background: #f3f1eb;
+    color: #222;
+
+}
+
+.sensory-menu { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.sensory-item { padding: 14px 8px; border: 1px solid #222; background: transparent; color: #222; font: inherit; cursor: pointer; }
+.sensory-item[aria-pressed="true"] { background: #222; color: #fff; }
+
+@media (max-width: 700px) {
+    #main-container { flex-direction: column-reverse; height: 100dvh; }
+    #map { flex: 1; height: auto; min-height: 0; }
+    #sidebar { width: 100%; min-width: 0; height: 45dvh; padding: 16px; }
+}
+        </style>
+        <title>Sensory Analysis: Moora</title>
+    </head>
+    <body>
+
+    <div id="main-container">
+
+        <div id="sidebar">
+
+            <h1>SENSORY ANALYSIS</h1>
+
+            <p class="subtitle">MOORA, WESTERN AUSTRALIA</p>
+
+            <hr>
+
+            <div id="location-content">
+
+                <h2>Explore the town</h2>
+
+                <p>
+                    Select one of the six observation points
+                    on the map to explore its sensory environment.
+
+                </p>
+
+                <!-- Note from James. Edit the words between the tags. -->
+                <section class="author-note">
+                    <h3>Note from James</h3>
+                    <p>Hi, Thanks for having a look at the interactive map I made for this assessment. I wanted to do this rather than just making another poster in order to not just include more information, but also make something a bit more visually interesting that I haven’t done before.</p>
+                    <h4>Where this data came from:</h4>
+                    <ul>
+                        <li>All images, videos, audio recordings and drawings were done by me</li>
+                        <li>Exceptions to this are the images of certain birds and plants, which are from Wikimedia Commons and have been individually referenced. I found information on which birds were present using the Merlin app on site, which naturally has some flaws in identifying some birds. Information on plant species was done in person using the Shire of Moora’s guide to walking trails, <a href="https://www.moora.com.au/explore-moora/people/hikes-trails-wildflowers/trails-walks" target="_blank" rel="noopener">found here</a>.</li>
+                    </ul>
+                    <p>This website was created using the Qgis2web plugin. Some tutorials I used include <a href="https://www.youtube.com/watch?v=JEzKWHdi49o" target="_blank" rel="noopener">tutorial 1</a> and <a href="https://www.youtube.com/watch?v=E8U1cMPjtoE&amp;t=350s" target="_blank" rel="noopener">tutorial 2</a>.</p>
+                </section>
+
+            </div>
+
+        </div>
+
+        <div id="map"></div>
+
+    </div>
+
+    <!-- Acknowledgement shown each time the site opens. Edit the words between the tags. -->
+    <dialog id="acknowledgement" aria-labelledby="acknowledgement-title">
+        <h2 id="acknowledgement-title">Acknowledgement of Country</h2>
+        <p>I would like to acknowledge the traditional custodians of the land on which this work was conducted, the Yued people. I would like to pay respect to the Elders of the Noongar nation, past, present and future. I would further like to acknowledge the history of Indigenous people from all ends of Western Australia who were brought to this land forcefully and weren’t afforded the right to return to their country.</p>
+        <form method="dialog"><button type="submit">Continue</button></form>
+    </dialog>
+
+    <dialog id="photo-viewer"><img alt=""><p></p><button type="button">Close</button></dialog>
+
+        <script src="js/qgis2web_expressions.js"></script>
+        <script src="js/leaflet.js"></script>
+        <script src="js/L.Control.Layers.Tree.min.js"></script>
+        <script src="js/leaflet.rotatedMarker.js"></script>
+        <script src="js/leaflet.pattern.js"></script>
+        <script src="js/leaflet-hash.js"></script>
+        <script src="js/Autolinker.min.js"></script>
+        <script src="js/rbush.min.js"></script>
+        <script src="js/labelgun.min.js"></script>
+        <script src="js/labels.js"></script>
+        <script src="js/leaflet.photon.js"></script>
+        <script src="data/SurveyPoints_1.js"></script>
+        <script src="data/Boundary_2.js"></script>
+        <script src="data/sensory_content.js"></script>
+        <script>
+        var map = L.map('map', {
+            zoomControl:false, maxZoom:28, minZoom:1
+        })
+        var hash = new L.Hash(map);
+        map.attributionControl.setPrefix('<a href="https://github.com/qgis2web/qgis2web" target="_blank">qgis2web</a> &middot; <a href="https://leafletjs.com" title="A JS library for interactive maps">Leaflet</a> &middot; <a href="https://qgis.org">QGIS</a>');
+        var autolinker = new Autolinker({truncate: {length: 30, location: 'smart'}});
+        // remove popup's row if "visible-with-data"
+        function removeEmptyRowsFromPopupContent(content, feature) {
+         var tempDiv = document.createElement('div');
+         tempDiv.innerHTML = content;
+         var rows = tempDiv.querySelectorAll('tr');
+         for (var i = 0; i < rows.length; i++) {
+             var td = rows[i].querySelector('td.visible-with-data');
+             var key = td ? td.id : '';
+             if (td && td.classList.contains('visible-with-data') && feature.properties[key] == null) {
+                 rows[i].parentNode.removeChild(rows[i]);
+             }
+         }
+         return tempDiv.innerHTML;
+        }
+        // modify popup if contains media
+        function addClassToPopupIfMedia(content, popup) {
+            var tempDiv = document.createElement('div');
+            tempDiv.innerHTML = content;
+            var imgTd = tempDiv.querySelector('td img');
+            if (imgTd) {
+                var src = imgTd.getAttribute('src');
+                if (/\.(jpg|jpeg|png|gif|bmp|webp|avif)$/i.test(src)) {
+                    popup._contentNode.classList.add('media');
+                    var img = popup._contentNode.querySelector('td img');
+                    if (img) {
+                        // If already loaded (cache), update immediately
+                        if (img.complete && img.naturalHeight > 0) {
+                            popup.update();
+                        } else {
+                            img.addEventListener('load', function() {
+                                popup.update();
+                            });
+                            img.addEventListener('error', function() {
+                                popup.update();
+                            });
+                        }
+                    }
+                } else if (/\.(mp3|wav|ogg|aac)$/i.test(src)) {
+                    var audio = document.createElement('audio');
+                    audio.controls = true;
+                    audio.src = src;
+                    imgTd.parentNode.replaceChild(audio, imgTd);
+                    popup._contentNode.classList.add('media');
+                    setTimeout(function() {
+                        popup.setContent(tempDiv.innerHTML);
+                        popup.update();
+                    }, 10);
+                } else if (/\.(mp4|webm|ogg|mov)$/i.test(src)) {
+                    var video = document.createElement('video');
+                    video.controls = true;
+                    video.src = src;
+                    video.style.width = "400px";
+                    video.style.height = "300px";
+                    video.style.maxHeight = "60vh";
+                    video.style.maxWidth = "60vw";
+                    imgTd.parentNode.replaceChild(video, imgTd);
+                    popup._contentNode.classList.add('media');
+                    // Aggiorna il popup quando il video carica i metadati
+                    video.addEventListener('loadedmetadata', function() {
+                        popup.update();
+                    });
+                    setTimeout(function() {
+                        popup.setContent(tempDiv.innerHTML);
+                        popup.update();
+                    }, 10);
+                } else {
+                    popup._contentNode.classList.remove('media');
+                }
+            } else {
+                popup._contentNode.classList.remove('media');
+            }
+        }
+        var zoomControl = L.control.zoom({
+            position: 'topleft'
+        }).addTo(map);
+        var bounds_group = new L.featureGroup([]);
+        function setBounds() {
+            if (bounds_group.getLayers().length) {
+                map.fitBounds(bounds_group.getBounds());
+            }
+            map.setMaxBounds(map.getBounds());
+            map.setMinZoom(map.getZoom());
+        }
+        map.createPane('pane_GoogleSatellite_0');
+        map.getPane('pane_GoogleSatellite_0').style.zIndex = 400;
+        var layer_GoogleSatellite_0 = L.tileLayer('https://mt1.google.com/vt/lyrs=s&x={x}&y={y}&z={z}', {
+            pane: 'pane_GoogleSatellite_0',
+            opacity: 1.0,
+            attribution: '<a href="https://www.google.at/permissions/geoguidelines/attr-guide.html">Map data ©2015 Google</a>',
+            minZoom: 1,
+            maxZoom: 28,
+            minNativeZoom: 0,
+            maxNativeZoom: 20
+        });
+        layer_GoogleSatellite_0;
+        map.addLayer(layer_GoogleSatellite_0);
+        // ===== SIDEBAR CONTENT =====
+        // Notes, photos, audio and temperatures live in data/sensory_content.js.
+        // That is the file to edit; the code below only displays it.
+
+        document.getElementById('acknowledgement').showModal();
+
+        // 'S01' becomes '1'. Used on the map dots and in the sidebar heading.
+        function pointNumber(id) {
+            return String(id).replace(/^\D*0*/, '');
+        }
+
+        // Make an element, with optional class and text.
+        function el(tag, className, text) {
+            var node = document.createElement(tag);
+            if (className) { node.className = className; }
+            if (text) { node.textContent = text; }
+            return node;
+        }
+
+        // Full-size view when a photo is clicked.
+        var viewer = document.getElementById('photo-viewer');
+        viewer.addEventListener('click', function () { viewer.close(); });
+        function openViewer(src, caption) {
+            viewer.querySelector('img').src = src;
+            viewer.querySelector('img').alt = caption;
+            viewer.querySelector('p').textContent = caption;
+            viewer.showModal();
+        }
+
+        function photo(src, caption) {
+            var button = el('button', 'photo');
+            button.type = 'button';
+            var img = el('img');
+            img.alt = caption;
+            img.loading = 'lazy';
+            img.onerror = function () { button.replaceWith(el('p', 'missing', 'Could not load photo: ' + caption)); };
+            img.src = src;
+            button.appendChild(img);
+            button.addEventListener('click', function () { openViewer(img.src, caption); });
+            return button;
+        }
+
+        // Our own audio controls: play/pause, progress bar and time.
+        function audioControls(audio, caption) {
+            var bar = el('div', 'audio-player');
+            var button = el('button', '', '\u25B6\uFE0E');
+            var seek = el('input');
+            var time = el('span', '', '0:00');
+            button.type = 'button';
+            seek.type = 'range';
+            seek.min = 0;
+            seek.max = 100;
+            seek.step = 0.1;
+            seek.value = 0;
+            seek.setAttribute('aria-label', 'Position in ' + caption);
+
+            function clock(seconds) {
+                seconds = Math.floor(seconds || 0);
+                return Math.floor(seconds / 60) + ':' + ('0' + seconds % 60).slice(-2);
+            }
+            function update() {
+                var length = isFinite(audio.duration) ? audio.duration : 0;
+                seek.max = length || 100;
+                seek.value = audio.currentTime;
+                time.textContent = clock(audio.currentTime) + ' / ' + clock(length);
+                button.textContent = audio.paused ? '\u25B6\uFE0E' : '\u275A\u275A';
+                button.setAttribute('aria-label', (audio.paused ? 'Play ' : 'Pause ') + caption);
+            }
+            button.addEventListener('click', function () {
+                if (audio.paused) { audio.play(); } else { audio.pause(); }
+            });
+            seek.addEventListener('input', function () { audio.currentTime = Number(seek.value); });
+            ['loadedmetadata', 'durationchange', 'timeupdate', 'play', 'pause', 'ended'].forEach(function (name) {
+                audio.addEventListener(name, update);
+            });
+            update();
+            [button, seek, time].forEach(function (part) { bar.appendChild(part); });
+            return bar;
+        }
+
+        function mediaItem(entry) {
+            var file = entry[0], caption = entry[1];
+            if (file === '#') { return el('h4', '', caption); }
+            var figure = el('figure');
+            var type = file.split('.').pop().toLowerCase();
+            var src = 'media/' + encodeURIComponent(file);
+            var isVideo = ['mp4', 'webm', 'mov'].indexOf(type) > -1;
+            if (isVideo || ['mp3', 'm4a', 'wav', 'ogg', 'aac'].indexOf(type) > -1) {
+                var player = el(isVideo ? 'video' : 'audio');
+                player.controls = isVideo;
+                player.preload = 'metadata';
+                player.setAttribute('aria-label', caption);
+                if (isVideo) {
+                    player.playsInline = true;
+                    player.poster = src.replace(/\.\w+$/, '-poster.jpg');
+                }
+                player.onerror = function () { player.replaceWith(el('p', 'missing', 'Could not load media/' + file)); };
+                player.src = src;
+                figure.appendChild(player);
+                if (!isVideo) { figure.appendChild(audioControls(player, caption)); }
+            } else {
+                figure.appendChild(photo(src, caption));
+            }
+            figure.appendChild(el('figcaption', '', caption));
+            return figure;
+        }
+
+        function speciesCard(key) {
+            var s = species[key];
+            var page = encodeURIComponent(s.file.replace(/ /g, '_'));
+            var figure = el('figure', 'species');
+            figure.appendChild(photo('media/species-' + key + '.jpg', s.name));
+            var caption = el('figcaption', '', s.name + ' ');
+            caption.appendChild(el('em', '', s.latin));
+            var credit = el('a', 'credit', 'Photo: ' + s.by + ', ' + s.licence);
+            credit.href = 'https://commons.wikimedia.org/wiki/File:' + page;
+            credit.target = '_blank';
+            credit.rel = 'noopener';
+            caption.appendChild(credit);
+            figure.appendChild(caption);
+            return figure;
+        }
+
+        // Air and surface temperature as two bars on the same 0-60 degree scale.
+        function tempChart(t) {
+            var box = el('section', 'temp');
+            box.appendChild(el('h4', '', 'Temperature at ' + t.time));
+            [['Air', t.air, 'air'], ['Surface', t.surface, 'surface']].forEach(function (row) {
+                var line = el('div', 'temp-row');
+                line.title = row[0] + ': ' + row[1] + ' °C at ' + t.time;
+                line.appendChild(el('span', '', row[0]));
+                var track = el('span', 'temp-track');
+                var bar = el('span', 'temp-bar ' + row[2]);
+                bar.style.width = (row[1] / 60 * 100) + '%';
+                track.appendChild(bar);
+                line.appendChild(track);
+                line.appendChild(el('strong', '', row[1] + ' °C'));
+                box.appendChild(line);
+            });
+            var gap = Math.round((t.surface - t.air) * 10) / 10;
+            box.appendChild(el('p', '', 'Surface ' + gap + ' °C hotter than the air'));
+            return box;
+        }
+
+        function showSense(id, sense) {
+            var box = document.getElementById('sense-content');
+            var record = (atlas[id] || {})[sense] || {};
+            box.querySelectorAll('audio, video').forEach(function (player) { player.pause(); });
+            box.innerHTML = '';
+            if (record.temp) { box.appendChild(tempChart(record.temp)); }
+            (record.notes || []).forEach(function (note) {
+                box.appendChild(el('h4', '', note[0]));
+                if (Array.isArray(note[1])) {
+                    var list = el('ul', 'note');
+                    note[1].forEach(function (point) { list.appendChild(el('li', '', point)); });
+                    box.appendChild(list);
+                } else {
+                    box.appendChild(el('p', 'note', note[1]));
+                }
+            });
+            (record.media || []).forEach(function (entry) { box.appendChild(mediaItem(entry)); });
+            if (record.species) {
+                box.appendChild(el('h4', '', record.speciesTitle || (sense === 'auditory' ? 'Birds identified with Merlin' : 'Trees')));
+                box.appendChild(el('p', 'small', 'Reference photos, not taken in Moora.'));
+                record.species.forEach(function (key) { box.appendChild(speciesCard(key)); });
+            }
+            if (!box.children.length) { box.appendChild(el('p', 'note', 'No observation added yet.')); }
+        }
+
+        var selectedMarker = null;
+
+        function showLocation(props) {
+            var id = props['ID'];
+            var panel = document.getElementById('location-content');
+            panel.querySelectorAll('audio, video').forEach(function (player) { player.pause(); });
+            panel.innerHTML =
+                '<h2></h2><h3></h3><hr>' +
+                '<div class="sensory-menu">' +
+                ['visual', 'olfactory', 'auditory', 'tactile'].map(function (sense) {
+                    return '<button type="button" class="sensory-item" data-sense="' + sense + '">' +
+                        sense.toUpperCase() + '</button>';
+                }).join('') +
+                '</div><div id="sense-content" aria-live="polite"></div>';
+
+            var place = (atlas[id] || {}).place;
+            panel.querySelector('h2').textContent = 'Survey Point ' + pointNumber(id);
+            panel.querySelector('h3').textContent = (props['Location'] || '') + (place ? ' · ' + place : '');
+
+            var buttons = panel.querySelectorAll('.sensory-item');
+            buttons.forEach(function (button) {
+                button.addEventListener('click', function () {
+                    buttons.forEach(function (other) {
+                        other.setAttribute('aria-pressed', other === button);
+                    });
+                    showSense(id, button.dataset.sense);
+                });
+            });
+            buttons[0].click();
+            document.getElementById('sidebar').scrollTop = 0;
+        }
+
+        function pop_SurveyPoints_1(feature, layer) {
+            // Number shown on top of the dot.
+            layer.bindTooltip(pointNumber(feature.properties['ID']), {
+                permanent: true,
+                direction: 'center',
+                className: 'point-number'
+            });
+            layer.on('click', function () {
+                if (selectedMarker) {
+                    selectedMarker.setStyle({ fillColor: '#ffffff' });
+                }
+                selectedMarker = layer;
+                layer.setStyle({ fillColor: '#ffb000' });
+                showLocation(feature.properties);
+            });
+        }
+
+        function style_SurveyPoints_1_0() {
+            return {
+                pane: 'pane_SurveyPoints_1',
+                radius: 13.0,
+                opacity: 1,
+                color: 'rgba(35,35,35,0.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1,
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(255,255,255,1.0)',
+                interactive: true,
+            }
+        }
+        map.createPane('pane_SurveyPoints_1');
+        map.getPane('pane_SurveyPoints_1').style.zIndex = 401;
+        map.getPane('pane_SurveyPoints_1').style['mix-blend-mode'] = 'normal';
+        var layer_SurveyPoints_1 = new L.geoJson(json_SurveyPoints_1, {
+            attribution: '',
+            interactive: true,
+            dataVar: 'json_SurveyPoints_1',
+            layerName: 'layer_SurveyPoints_1',
+            pane: 'pane_SurveyPoints_1',
+            onEachFeature: pop_SurveyPoints_1,
+            pointToLayer: function (feature, latlng) {
+                var context = {
+                    feature: feature,
+                    variables: {}
+                };
+                return L.circleMarker(latlng, style_SurveyPoints_1_0(feature));
+            },
+        });
+        bounds_group.addLayer(layer_SurveyPoints_1);
+        map.addLayer(layer_SurveyPoints_1);
+        function pop_Boundary_2(feature, layer) {
+            var popupContent = '<table>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['boundary_i'] !== null ? autolinker.link(String(feature.properties['boundary_i']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['type_code'] !== null ? autolinker.link(String(feature.properties['type_code']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['type_descr'] !== null ? autolinker.link(String(feature.properties['type_descr']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['feature_nu'] !== null ? autolinker.link(String(feature.properties['feature_nu']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['name'] !== null ? autolinker.link(String(feature.properties['name']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['abs_lga_nu'] !== null ? autolinker.link(String(feature.properties['abs_lga_nu']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['postcode'] !== null ? autolinker.link(String(feature.properties['postcode']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['land_area'] !== null ? autolinker.link(String(feature.properties['land_area']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['area_deriv'] !== null ? autolinker.link(String(feature.properties['area_deriv']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['st_area_sh'] !== null ? autolinker.link(String(feature.properties['st_area_sh']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['st_perimet'] !== null ? autolinker.link(String(feature.properties['st_perimet']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                </table>';
+            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
+			layer.on('popupopen', function(e) {
+				addClassToPopupIfMedia(content, e.popup);
+			});
+			layer.bindPopup(content, { maxHeight: 400 });
+        }
+
+        function style_Boundary_2_0() {
+            return {
+                pane: 'pane_Boundary_2',
+                opacity: 1,
+                color: 'rgba(228,26,28,1.0)',
+                dashArray: '',
+                lineCap: 'square',
+                lineJoin: 'bevel',
+                weight: 4.0,
+                fillOpacity: 0,
+                interactive: false,
+            }
+        }
+        map.createPane('pane_Boundary_2');
+        map.getPane('pane_Boundary_2').style.zIndex = 402;
+        map.getPane('pane_Boundary_2').style['mix-blend-mode'] = 'normal';
+        var layer_Boundary_2 = new L.geoJson(json_Boundary_2, {
+            attribution: '',
+            interactive: false,
+            dataVar: 'json_Boundary_2',
+            layerName: 'layer_Boundary_2',
+            pane: 'pane_Boundary_2',
+            onEachFeature: pop_Boundary_2,
+            style: style_Boundary_2_0,
+        });
+        bounds_group.addLayer(layer_Boundary_2);
+        map.addLayer(layer_Boundary_2);
+        var overlaysTree = [
+            {label: '<img src="legend/Boundary_2.png" /> Boundary', layer: layer_Boundary_2},
+            {label: '<img src="legend/SurveyPoints_1.png" /> Survey Points', layer: layer_SurveyPoints_1},
+            {label: "Google Satellite", layer: layer_GoogleSatellite_0, radioGroup: 'bm' },]
+        var lay = L.control.layers.tree(null, overlaysTree,{
+            //namedToggle: true,
+            //selectorBack: false,
+            //closedSymbol: '&#8862; &#x1f5c0;',
+            //openedSymbol: '&#8863; &#x1f5c1;',
+            //collapseAll: 'Collapse all',
+            //expandAll: 'Expand all',
+            collapsed: true,
+        });
+        lay.addTo(map);
+        setBounds();
+        </script>
+        <script src="./custom_code/custom.js"></script>
+    </body>
+</html>

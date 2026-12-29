@@ -1,0 +1,130 @@
+/* qgis2web custom CSS. Loaded after the generated map styles. */
+
+#sidebar h1 {
+    font-size: 25px;
+    letter-spacing: -1px;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #777;
+}
+
+#location-content {
+    margin-top: 45px;
+}
+
+#location-content h2 {
+    font-size: 24px;
+}
+
+#location-content h3 {
+    font-size: 19px;
+    font-weight: normal;
+}
+
+.instruction {
+    margin-top: 35px;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.sensory-menu {
+    margin-top: 30px;
+}
+
+.sensory-item {
+    padding: 18px 0;
+    border-top: 1px solid #ccc;
+    font-size: 13px;
+    letter-spacing: 2px;
+    cursor: pointer;
+}
+
+.sensory-item:hover {
+    padding-left: 10px;
+    transition: 0.2s;
+}
+
+/* ----- Sidebar content for each sense ----- */
+#sense-content { margin-top: 24px; line-height: 1.5; }
+#sense-content h4 {
+    margin: 24px 0 6px;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+#sense-content .note { margin: 0 0 16px; }
+#sense-content ul.note { padding-left: 18px; }
+#sense-content li { margin-bottom: 4px; }
+#sense-content .small { margin: 0 0 12px; font-size: 12px; color: #555; }
+#sense-content .missing { padding: 12px; border: 1px dashed #777; font-size: 12px; }
+#sense-content figure { margin: 0 0 18px; }
+#sense-content figcaption { margin-top: 6px; font-size: 13px; color: #444; }
+#sense-content .credit { display: block; margin-top: 2px; font-size: 11px; color: #555; }
+#sense-content .photo { display: block; width: 100%; padding: 0; border: 0; background: #ddd9ce; cursor: zoom-in; }
+#sense-content img, #sense-content video { display: block; width: 100%; }
+#sense-content audio { display: none; }
+#sense-content .photo img { min-height: 120px; max-height: 420px; object-fit: cover; }
+#sense-content button:focus-visible, .sensory-item:focus-visible { outline: 3px solid #ffb000; outline-offset: 2px; }
+
+/* ----- Temperature bars (0-60 degrees C) ----- */
+.temp { margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid #ccc; }
+.temp-row { display: grid; grid-template-columns: 56px 1fr 58px; align-items: center; gap: 8px; margin: 8px 0; font-size: 13px; }
+.temp-row strong { text-align: right; }
+.temp-track { height: 14px; background: #e2ded3; }
+.temp-bar { display: block; height: 100%; border-radius: 0 4px 4px 0; }
+.temp-bar.air { background: #2a78d6; }
+.temp-bar.surface { background: #c8501e; }
+.temp p { margin: 8px 0 0; font-size: 13px; }
+
+/* ----- Full-size photo viewer ----- */
+#photo-viewer { max-width: 94vw; max-height: 94vh; padding: 12px; border: 0; background: #f3f1eb; text-align: center; cursor: zoom-out; }
+#photo-viewer::backdrop { background: rgba(0, 0, 0, 0.8); }
+#photo-viewer img { display: block; max-width: 100%; max-height: 78vh; margin: 0 auto; }
+#photo-viewer p { margin: 10px 0; font-size: 14px; }
+
+
+/* ----- Numbers on the map dots ----- */
+.leaflet-tooltip.point-number {
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    color: #222;
+    font: bold 14px Arial, sans-serif;
+}
+.leaflet-tooltip.point-number::before { display: none; }
+
+/* ----- Acknowledgement pop-up ----- */
+#acknowledgement {
+    box-sizing: border-box;
+    width: min(460px, 90vw);
+    padding: 32px;
+    border: 0;
+    background: #f3f1eb;
+    color: #222;
+    line-height: 1.6;
+}
+#acknowledgement::backdrop { background: rgba(0, 0, 0, 0.7); }
+#acknowledgement h2 { margin: 0 0 12px; font-size: 22px; }
+#acknowledgement p { margin: 0 0 24px; }
+#acknowledgement button { padding: 12px 24px; border: 1px solid #222; background: #222; color: #fff; font: inherit; cursor: pointer; }
+#acknowledgement button:focus-visible { outline: 3px solid #ffb000; outline-offset: 2px; }
+
+/* ----- Audio player ----- */
+.audio-player { display: flex; align-items: center; gap: 10px; padding: 10px; background: #e2ded3; }
+.audio-player button { flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: #222; color: #fff; font-size: 16px; line-height: 44px; cursor: pointer; }
+.audio-player input { flex: 1; min-width: 0; margin: 0; accent-color: #222; cursor: pointer; }
+.audio-player span { flex: none; font-size: 12px; font-variant-numeric: tabular-nums; }
+
+/* ----- Note from James ----- */
+.author-note { margin-top: 35px; padding-top: 20px; border-top: 1px solid #ccc; font-size: 14px; line-height: 1.5; }
+#location-content .author-note h3 { margin: 0 0 8px; font-size: 17px; font-weight: bold; }
+.author-note h4 { margin: 18px 0 6px; font-size: 14px; }
+.author-note p { margin: 0 0 12px; }
+.author-note ul { margin: 0 0 16px; padding-left: 18px; }
+.author-note li { margin-bottom: 8px; }
+.author-note a { color: #222; }

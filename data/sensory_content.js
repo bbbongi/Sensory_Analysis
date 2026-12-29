@@ -146,7 +146,7 @@ var atlas = {
     },
 
     S04: {
-        place: 'Town Centre',
+        place: 'Town Puta',
         visual: {
             notes: [
                 ['Architectural styles', [

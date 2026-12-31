@@ -48,7 +48,7 @@ var atlas = {
     S01: {
         place: 'Industrial area',
         visual: {
-            notes: [['Built form', 'Largely similar to a light industry area, but larger scale and more targeted industry.']],
+            notes: [['Built form', 'Not distinctly different from any other light industrial area. However the target of these businesses is more catered towards agricultural machinery and repairs.']],
             media: [
                 ['S01-visual-0640.jpg', 'Tree-lined road'],
                 ['S01-visual-0646.jpg', 'Road edge and yard fencing'],
@@ -60,32 +60,32 @@ var atlas = {
         },
         olfactory: { notes: [['Smells', 'Guard dogs, diesel cars passing, rusted metal, rubber.']] },
         auditory: {
-            notes: [['Soundscape', 'Nature: trees in the breeze and birds, with the occasional car passing.']],
+            notes: [['Soundscape', 'Trees rustling in the breeze and birds chirping, with the occasional sound of a car passing.']],
             media: [['S01-auditory-recording.m4a', 'Field recording, industrial area']],
             species: ['galah', 'weebill']
         },
         tactile: {
             temp: { time: '8:00 am', air: 21, surface: 35 },
-            notes: [['Materials', 'Metal, rubber.']],
+            notes: [['Dominant Materials', 'Metal, rubber, red dirt, bitumen.']],
             media: [
                 ['S01-tactile-rubbing.jpg', 'Charcoal rubbing'],
                 ['S01-tactile-0654.jpg', 'Corrugated metal'],
-                ['S01-tactile-0652.jpg', 'Tangled hoses'],
-                ['S01-tactile-0648.jpg', 'Kerb between two road surfaces'],
+                ['S01-tactile-0652.jpg', 'Tangled wires'],
+                ['S01-tactile-0648.jpg', 'Kerb between road and sidewalk'],
                 ['S01-tactile-0650.jpg', 'Infrared thermometer reading 34.4 °C']
             ]
         }
     },
 
     S02: {
-        place: 'Sports field',
+        place: 'Youth centre and Sports field',
         visual: {
-            notes: [['Built form', 'Not dissimilar from any other park.']],
+            notes: [['Built form', 'Neighbourhood park not dissimilar from any other in a rural or urban setting. Facilities provided include: youth centre, skate park, club rooms, public bathrooms, fitness centre .']],
             media: [
                 ['S02-visual-0656.jpg', 'Moora Youth Centre'],
-                ['S02-visual-0657.jpg', 'Pump track among the trees'],
+                ['S02-visual-0657.jpg', 'Skate park among the trees'],
                 ['S02-visual-0662.jpg', 'The oval'],
-                ['S02-visual-0671.jpg', 'Looking towards the oval'],
+                ['S02-visual-0671.jpg', 'Looking towards the oval from club rooms'],
                 ['S02-visual-0666.jpg', 'Shelter and bench'],
                 ['S02-visual-0661.jpg', 'Moora Health & Fitness sign'],
                 ['S02-visual-0660.jpg', 'School holiday program poster'],
@@ -93,17 +93,18 @@ var atlas = {
             ]
         },
         olfactory: {
-            notes: [['Smells', 'Red dirt.'], ['Plants', 'Salmon Gum, York Gum, Wandoo.']],
+            notes: [['Smells', 'Red dirt, grass.'], ['Plants', 'Salmon Gum, York Gum, Wandoo.']],
             media: [['S02-olfactory-0659.jpg', 'Gum trees and red dirt mounds']],
             species: ['salmonGum', 'yorkGum', 'wandoo']
         },
         auditory: {
-            notes: [['Soundscape', 'Silence, bird sounds.']],
+            notes: [['Soundscape', 'Silence only broken by bird sounds and wind.']],
             media: [['S02-auditory-recording.m4a', 'Field recording, Moora sports ground']],
             species: ['galah', 'raven', 'pardalote', 'wattlebird']
         },
         tactile: {
             temp: { time: '9:00 am', air: 22, surface: 38.8 },
+            notes: [['Materials', 'Red bricks and green grass.']],
             media: [
                 ['S02-tactile-rubbing.jpg', 'Charcoal rubbing of brickwork'],
                 ['S02-tactile-0670.jpg', 'Brick wall'],
@@ -113,7 +114,7 @@ var atlas = {
     },
 
     S03: {
-        place: '',
+        place: 'Midlands Rd',
         visual: {
             notes: [['Built form', 'Public open space, tourist and hospital infrastructure, public pool.']],
             media: [
@@ -146,7 +147,7 @@ var atlas = {
     },
 
     S04: {
-        place: 'Town Puta',
+        place: 'Town Centre',
         visual: {
             notes: [
                 ['Architectural styles', [
@@ -172,7 +173,7 @@ var atlas = {
         },
         olfactory: { notes: [['Smells', 'The red dirt, all local industry. Bakery closed.']] },
         auditory: {
-            notes: [['Soundscape', 'Light traffic.'], ['Birds', 'The Merlin app didn’t pick up any.']],
+            notes: [['Soundscape', 'Light traffic.'], ['Birds', 'The Merlin app didn’t register any in this area, however birds were present.']],
             media: [['S04-auditory-recording.m4a', 'Field recording, Padbury Street']]
         },
         tactile: {

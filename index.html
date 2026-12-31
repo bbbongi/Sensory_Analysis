@@ -389,7 +389,7 @@
             });
             (record.media || []).forEach(function (entry) { box.appendChild(mediaItem(entry)); });
             if (record.species) {
-                box.appendChild(el('h4', '', record.speciesTitle || (sense === 'auditory' ? 'Birds identified with Merlin' : 'Trees')));
+                box.appendChild(el('h4', '', record.speciesTitle || (sense === 'auditory' ? 'Birds identified with the Merlin app' : 'Trees')));
                 box.appendChild(el('p', 'small', 'Reference photos, not taken in Moora.'));
                 record.species.forEach(function (key) { box.appendChild(speciesCard(key)); });
             }

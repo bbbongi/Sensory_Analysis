@@ -180,9 +180,10 @@ var atlas = {
             temp: { time: '10:00 am', air: 26, surface: 49.5 },
             notes: [['Materials', [
                 'Local stone walls: post',
-                'Brick walls, some rendered,
+                'Brick walls, some rendered',
                 'Corrugated iron roofs',
                 'Wide bitumen on centre roads to facilitate trucks and agricultural machinery '
+            ]]],
             media: [
                 ['S04-tactile-rubbing.jpg', 'Charcoal rubbing of a raised letter P'],
                 ['S04-tactile-0700.jpg', 'Rough-faced stone wall'],

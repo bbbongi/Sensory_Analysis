@@ -122,7 +122,7 @@ var atlas = {
                 ['S03-visual-0686.jpg', 'Park with black-cockatoo sculpture'],
                 ['S03-visual-0674.jpg', 'Moora pool mural'],
                 ['S03-visual-0676.jpg', "Carnaby's Black-Cockatoo information board"],
-                ['S03-visual-0682.jpg', 'Vegetated bank'],
+                ['S03-visual-0682.jpg', 'Moore River'],
                 ['S03-visual-0684.jpg', 'Moora Health Service']
             ]
         },
@@ -199,26 +199,24 @@ var atlas = {
     S05: {
         place: 'Speedway',
         visual: {
-            notes: [['Built form', [
-                'Speedway, kind of derelict',
-                'Indigenous reserve with nothing there now. Known as Old Reserve, it was an Aboriginal settlement until the 1970s',
-                'Modern farm in the next paddock'
-            ]], ['Source for Old Reserve', 'Walks in the Shire of Moora guide']],
+            notes: ['Built form', [
+                'Wheatbin Rd Reserve sits on a small plot with native bushland and a small dirt track.',
+                'Indigenous reserve with no sign of this history on site. Known as Old Reserve, it was an Aboriginal settlement until the 1970s according to the shire website.',
+                'Modern farm in the next paddock',
+            ]],
             media: [
                 ['S05-visual-0714.jpg', 'Moora Speedway entry signs'],
                 ['S05-visual-0717.jpg', 'Speedway fencing and lights'],
                 ['S05-visual-0719.jpg', 'Red dirt and paddock'],
-                ['S05-visual-0720.jpg', 'Farmland across the road']
+                ['S05-visual-0720.jpg', 'Paddock across the road']
             ]
         },
         olfactory: {
             notes: [
-                ['Smells', 'The plants of the reserve.'],
-                ['Plants in the walks guide', [
+                ['Smells', 'Dusty, earthy scent and native vegetation.'],
+                ['Plants in the shire walks guide', [
                     'Prickly thickets of hakea, dryandra (banksia) and allocasuarina',
-                    'Acacia and York Gum woodland to the south, dotted with balgas',
-                    'Blue starflower, flowering June to November',
-                    'Cowslip and blue china orchids in the cooler months'
+                    'Acacia and York Gum woodland to the south',
                 ]]
             ],
             speciesTitle: 'Plants listed for this reserve',
@@ -238,36 +236,35 @@ var atlas = {
     S06: {
         place: 'Cemetery',
         visual: {
-            notes: [['Built form', 'Updated in past years.']],
+            notes: [['Built form', 'The cemetery is a small, fenced area with a few graves, separated by religion. Minor additions such as bathrooms and additional fencing have been added over time. The cemetery is borderd by a nature reserve, golf course and a 4WD track, all of which are in use.']],
             media: [
-                ['S06-visual-0743.jpg', 'Unsealed road and brick building'],
-                ['S06-visual-0735.jpg', 'Turf square among the trees'],
-                ['S06-visual-0734.jpg', 'Cemetery map and directory']
+                ['S06-visual-0743.jpg', 'Gravel road and cemetery fencing'],
+                ['S06-visual-0735.jpg', 'Golf turf square among the trees'],
+                ['S06-visual-0734.jpg', 'Cemetery map']
             ]
         },
         olfactory: {
             notes: [
-                ['Smells', 'Red dirt.'],
+                ['Smells', 'Red dirt and native vegetation.'],
                 ['Plants in the walks guide', [
                     'Smokebush, emu bush, wattles and honey-myrtles',
                     'Lemon-scented sun orchids, flowering July to September',
-                    'Donkey orchids, spider orchids and catspaws'
                 ]]
             ],
             speciesTitle: 'Plants listed for this reserve',
             species: ['smokebush', 'emuBush', 'sunOrchid']
         },
         auditory: {
-            notes: [['Soundscape', 'Silence.']],
+            notes: [['Soundscape', 'Silence and few distant bird calls.']],
             media: [['S06-auditory-recording.m4a', 'Field recording, cemetery']],
             species: ['raven']
         },
         tactile: {
             temp: { time: '11:15 am', air: 28, surface: 48.5 },
-            notes: [['Materials', 'Limestone.']],
+            notes: [['Materials', 'Red bricks of cemetery walls, limestone graves, golfing greens and native vegetation.']],
             media: [
-                ['S06-tactile-0742.jpg', 'Sandy road surface'],
-                ['S06-tactile-0740.jpg', 'Turf']
+                ['S06-tactile-0742.jpg', 'Gravel road'],
+                ['S06-tactile-0740.jpg', 'Golf turf']
             ]
         }
     }

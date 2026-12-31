@@ -171,7 +171,7 @@ var atlas = {
                 ['S04-visual-0706.jpg', '“Sorry, we are now closed”']
             ]
         },
-        olfactory: { notes: [['Smells', 'The red dirt, all local industry.']] },
+        olfactory: { notes: [['Smells', 'Emissions from passing cars and the smell of red dirt.']] },
         auditory: {
             notes: [['Soundscape', 'Light traffic.'], ['Birds', 'The Merlin app didn’t register any in this area, however birds were present.']],
             media: [['S04-auditory-recording.m4a', 'Field recording, Padbury Street']]

@@ -114,7 +114,7 @@ var atlas = {
     },
 
     S03: {
-        place: 'Midlands Rd',
+        place: 'Apex Park',
         visual: {
             notes: [['Built form', 'Public open space, tourist and hospital infrastructure, public pool.']],
             media: [

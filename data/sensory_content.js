@@ -116,28 +116,28 @@ var atlas = {
     S03: {
         place: 'Apex Park',
         visual: {
-            notes: [['Built form', 'Public open space, tourist and hospital infrastructure, public pool.']],
+            notes: [['Built form', 'Primarily a public open space, with tourist and hospital infrastructure as well as a public pool. Pieces of public art and informational signs are scattered throughout.']],
             media: [
                 ['S03-visual-0689.mp4', 'Video: street view'],
                 ['S03-visual-0686.jpg', 'Park with black-cockatoo sculpture'],
-                ['S03-visual-0674.jpg', 'Moora mural'],
+                ['S03-visual-0674.jpg', 'Moora pool mural'],
                 ['S03-visual-0676.jpg', "Carnaby's Black-Cockatoo information board"],
                 ['S03-visual-0682.jpg', 'Vegetated bank'],
                 ['S03-visual-0684.jpg', 'Moora Health Service']
             ]
         },
         olfactory: {
-            notes: [['Smells', 'Light traffic on the periphery, a family having a BBQ, red dirt, the smell of the Moore River.']],
+            notes: [['Smells', 'Emissions from traffic Dandaragan and Midlands Rds, a family having a BBQ, red dirt, the smell of the dried up Moore River.']],
             species: ['salmonGum', 'wandoo', 'yorkGum', 'floodedGum', 'lemonGum', 'riverRedGum', 'leucoxylon']
         },
         auditory: {
-            notes: [['Soundscape', 'People talking and walking.']],
+            notes: [['Soundscape', 'People talking and walking about, sounds of cockatoos.']],
             media: [['S03-auditory-recording.m4a', 'Field recording, Apex Park']],
             species: ['redTailed', 'raven']
         },
         tactile: {
             temp: { time: '9:30 am', air: 24, surface: 44 },
-            notes: [['Materials', 'More lush green grass, water, hot road.']],
+            notes: [['Materials', 'Grass has dried up for the summer, public park benches are scorching hot, what is left of the Moore river has dried up, walking across car parks feels like walking across a frying pan.']],
             media: [
                 ['S03-tactile-0679.jpg', 'Red dirt'],
                 ['S03-tactile-0678.jpg', 'Metal slats'],
@@ -150,14 +150,14 @@ var atlas = {
         place: 'Town Centre',
         visual: {
             notes: [
-                ['Architectural styles', [
-                    'Post office: Federation Free style. Residence 1896, post office 1912',
+                ['Dominant architectural styles', [
+                    'Post office: Federation style. Residence 1896, post office 1912',
                     'Uniting Church (former Methodist): Federation Gothic, 1909',
                     'Town Hall: Federation Free Classical, 1913'
                 ]],
             ],
             media: [
-                ['S04-visual-0693.jpg', 'Stone post office'],
+                ['S04-visual-0693.jpg', 'Auspost office'],
                 ['S04-visual-0711.jpg', 'Uniting Church'],
                 ['S04-visual-0694.jpg', 'Shopfronts'],
                 ['S04-visual-0707.jpg', 'Steel sculpture'],
@@ -171,18 +171,18 @@ var atlas = {
                 ['S04-visual-0706.jpg', '“Sorry, we are now closed”']
             ]
         },
-        olfactory: { notes: [['Smells', 'The red dirt, all local industry. Bakery closed.']] },
+        olfactory: { notes: [['Smells', 'The red dirt, all local industry.']] },
         auditory: {
             notes: [['Soundscape', 'Light traffic.'], ['Birds', 'The Merlin app didn’t register any in this area, however birds were present.']],
             media: [['S04-auditory-recording.m4a', 'Field recording, Padbury Street']]
         },
         tactile: {
             temp: { time: '10:00 am', air: 26, surface: 49.5 },
-            notes: [['Building materials', [
-                'Local stone walls: post office and Uniting Church',
-                'Brick walls, some rendered: Town Hall',
-                'Corrugated iron roofs: all three'
-            ]], ['Source', 'inHerit, Heritage Council of Western Australia']],
+            notes: [['Materials', [
+                'Local stone walls: post',
+                'Brick walls, some rendered,
+                'Corrugated iron roofs',
+                'Wide bitumen on centre roads to facilitate trucks and agricultural machinery '
             media: [
                 ['S04-tactile-rubbing.jpg', 'Charcoal rubbing of a raised letter P'],
                 ['S04-tactile-0700.jpg', 'Rough-faced stone wall'],

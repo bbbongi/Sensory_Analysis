@@ -199,7 +199,8 @@ var atlas = {
     S05: {
         place: 'Speedway',
         visual: {
-            notes: ['Built form', [
+            notes: 
+                ['Built form', [
                 'Wheatbin Rd Reserve sits on a small plot with native bushland and a small dirt track.',
                 'Indigenous reserve with no sign of this history on site. Known as Old Reserve, it was an Aboriginal settlement until the 1970s according to the shire website.',
                 'Modern farm in the next paddock',

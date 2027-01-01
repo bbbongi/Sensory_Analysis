@@ -199,10 +199,11 @@ var atlas = {
     S05: {
         place: 'Speedway',
         visual: {
-            notes: ['Built form', 'Wheatbin Rd Reserve sits on a small plot with native bushland and a small dirt track.',
+            notes: [['Built form', [
+                'Wheatbin Rd Reserve sits on a small plot with native bushland and a small dirt track.',
                 'Indigenous reserve with no sign of this history on site. Known as Old Reserve, it was an Aboriginal settlement until the 1970s according to the shire website.',
-                'Modern farm in the next paddock',
-            ],
+                'Modern farm in the next paddock'
+            ]]],
             media: [
                 ['S05-visual-0714.jpg', 'Moora Speedway entry signs'],
                 ['S05-visual-0717.jpg', 'Speedway fencing and lights'],
